@@ -1,4 +1,4 @@
-"""Verify the submitted evidence, rebuild the audit, or also regenerate the local pilot."""
+"""Reproduce my audit, with optional regeneration of the local pilot."""
 
 from __future__ import annotations
 
@@ -41,7 +41,7 @@ def execute(python: Path, *args: str | Path, capture: bool = False) -> str:
 
 
 def environment(name: str, requirements: Path) -> Path:
-    """Reuse an exact match, otherwise install into a dedicated, local venv."""
+    """I reuse an environment only when all pinned versions match."""
     target = CACHE / "reproduce" / name
     python = target / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
     pins = requirements.read_text(encoding="utf-8").splitlines()
@@ -254,8 +254,8 @@ def rebuild(out: Path) -> None:
     ):
         asset(archives / filename, base + filename, pins[key]["sha256"])
 
-    # The audit scripts resolve input and output paths relative to their own files.
-    work = out / "your-submission" / "partA"
+    # I mirror the folder layout so a rerun cannot overwrite my saved results.
+    work = out / "Sajjad-Chaus" / "partA"
     results = work / "results"
     results.mkdir(parents=True)
     for script in (HERE / "partA").glob("*.py"):

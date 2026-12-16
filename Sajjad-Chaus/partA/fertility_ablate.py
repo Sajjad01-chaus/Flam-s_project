@@ -1,4 +1,4 @@
-"""Compare controlled variants of the original GPT-2 benchmark."""
+"""I compare each change with the original GPT-2 benchmark on the same input lines."""
 
 import argparse
 import csv

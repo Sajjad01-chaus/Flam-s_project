@@ -1,4 +1,4 @@
-"""Summarize the saved pilot without models or third-party packages."""
+"""I use the saved replies and ratings to check each round without reloading the models."""
 
 import argparse
 import csv

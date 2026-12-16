@@ -1,10 +1,12 @@
 # My audit notebook
 
+**Sajjad Chaus · Flam AI Intern assignment**
+
 I’ve kept my original predictions, failed attempts and revisions in order. The [disclosure](AI_USAGE.md) describes help with the code, experiments, writing and language review.
 
 [Script audit](#script-audit) · [Corpus](#corpus) · [Capacity](#capacity) · [Style pilot](#style-pilot) · [Reproduction and revisions](#revisions)
 
-**Reading guide.** These entries preserve the decisions at the time, including earlier commands and rejected estimates. For the final commands and conclusions, start with the [README](README.md). The last entries revisit prompt replay, the third translation and request types.
+**Reading guide.** These entries preserve the decisions at the time, including earlier commands and rejected estimates. I keep my final commands and conclusions in the [README](README.md). The last entries revisit prompt replay, the third translation and request types.
 
 ## 14 December 2026 · Planning and input checks
 
@@ -25,7 +27,7 @@ Original ZIP SHA-256 is `af739a64abc2bd689c94e1a29a74697a4f31aecf92df3956abb4170
 
 ## 14 December 2026 · A0 · Reproduce v0
 
-**Hypothesis** — With the supplied English and Hindi samples in that order, the unchanged GPT-2 command will reproduce the four printed values and the Hindi/English ratio. Check the ratio before rounding because the script divides the internal means.
+**Hypothesis** — With the supplied English and Hindi samples in that order, the unchanged GPT-2 command will reproduce the four printed values and the Hindi/English ratio. I’ll check the ratio before rounding because the script divides the internal means.
 
 | Quantity | Reported |
 | --- | ---: |
@@ -37,7 +39,7 @@ Original ZIP SHA-256 is `af739a64abc2bd689c94e1a29a74697a4f31aecf92df3956abb4170
 
 **Setup** — I used an isolated Python 3.12.10 environment. The first pip attempt failed at DNS resolution. A retry reached PyPI but timed out downloading package metadata. I switched to caching wheels and checking their SHA-256 digests against PyPI before local installation.
 
-**Experiment** — Run from `starter_kit/` with the isolated environment active. Preserve line order, text and the original source.
+**Experiment** — I ran from `starter_kit/` with the isolated environment active. I preserved line order, text and the original source.
 
 ```text
 python fertility.py --corpus eng=corpus_sample/eng_sample.txt --corpus hin=corpus_sample/hin_sample.txt --tokenizer gpt2
@@ -86,7 +88,7 @@ The [unrounded calculation](partA/results/v0_precision.txt) gives 5.887147684016
 
 ### A2.1–3 · Word counts, case and weighting
 
-Commands below run from `your-submission/partA/` with the same environment as A0. The audit's v0 English and Hindi means matched the original functions at full precision for both words and code points.
+Commands below run from `Sajjad-Chaus/partA/` with the same environment as A0. The audit's v0 English and Hindi means matched the original functions at full precision for both words and code points.
 
 - `python fertility_ablate.py --only whitespace` and the same command with `--lines` showed exactly one extra field per language. English line 7 kept 10 tokens while its count fell from 8 to 7 words. Hindi line 10 kept 45 tokens while its count fell from 6 to 5. The ratio rose from 5.887148 to 5.922121. This defect explains little of the magnitude.
 - `python fertility_ablate.py --only case` and `--lines` showed a larger change than splitting. Preserving case removed one GPT-2 token each on English lines 2, 6 and 10, giving 96 instead of 99 tokens. Hindi stayed at 459. The ratio rose to 6.058958. Preserving case increased the relative gap even though it reduced English token use.
@@ -116,18 +118,18 @@ The train and cricket examples appear in both files in different positions. Comp
 
 **Question** — Can I get both prose and short assistant requests in all four languages from sources anyone can download?
 
-**Access** — Anonymous requests to FLORES+ and the AI4Bharat BPCC archive links returned HTTP 401. [Meta's original FLORES-200 release](https://github.com/facebookresearch/flores/blob/main/flores200/README.md) and [Amazon's MASSIVE 1.1](https://github.com/alexa/massive) downloaded directly. No account conditions were accepted. The archives stay in the local cache. From the project root, run the following to reproduce the [candidate profile and archive hashes](partA/results/corpus_candidates.json). Skip the download lines if the verified files are present.
+**Access** — Anonymous requests to FLORES+ and the AI4Bharat BPCC archive links returned HTTP 401. [Meta's original FLORES-200 release](https://github.com/facebookresearch/flores/blob/main/flores200/README.md) and [Amazon's MASSIVE 1.1](https://github.com/alexa/massive) downloaded directly. No account conditions were accepted. The archives stay in the local cache. From the project root, I used these commands to obtain the [candidate profile and archive hashes](partA/results/corpus_candidates.json). I reuse the verified files on later runs.
 
 ```powershell
 New-Item -ItemType Directory -Force .cache/corpora | Out-Null
 curl.exe -fL https://dl.fbaipublicfiles.com/nllb/flores200_dataset.tar.gz -o .cache/corpora/flores200_dataset.tar.gz
 curl.exe -fL https://amazon-massive-nlu-dataset.s3.amazonaws.com/amazon-massive-dataset-1.1.tar.gz -o .cache/corpora/amazon-massive-dataset-1.1.tar.gz
-.\.venv\Scripts\python.exe -B your-submission/partA/inspect_corpora.py .cache/corpora
+.\.venv\Scripts\python.exe -B Sajjad-Chaus/partA/inspect_corpora.py .cache/corpora
 ```
 
 **Observed** — FLORES-200 has 997 dev and 1,012 devtest rows per language. Each file matches its metadata length and has zero blanks. Devtest contains 341 Wikinews, 351 Wikibooks and 320 Wikivoyage rows. Double spaces occur in 213 Kannada devtest rows versus zero English rows. MASSIVE test has 2,974 distinct shared IDs and zero intent disagreements. Median English length is 21 whitespace words on FLORES devtest and six on MASSIVE test.
 
-**Proposed use** — I’ll use FLORES dev for pipeline checks and devtest for the main comparison. I’ll keep the original row numbers, check alignment and measure the effect of whitespace separately. I’ll use MASSIVE test IDs for a second comparison. [MASSIVE localizes slot values](https://huggingface.co/datasets/AmazonScience/massive), so agreement on intent does not guarantee identical wording or entities. Report the two domains separately.
+**Proposed use** — I’ll use FLORES dev for pipeline checks and devtest for the main comparison. I’ll keep the original row numbers, check alignment and measure the effect of whitespace separately. I’ll use MASSIVE test IDs for a second comparison. [MASSIVE localizes slot values](https://huggingface.co/datasets/AmazonScience/massive), so agreement on intent does not guarantee identical wording or entities. I’ll report the two domains separately.
 
 ## 14 December 2026 · A1 and A3 · Design before scoring
 
@@ -139,15 +141,15 @@ curl.exe -fL https://amazon-massive-nlu-dataset.s3.amazonaws.com/amazon-massive-
 
 ### Build and review
 
-I ran `python prepare_corpus.py` from `your-submission/partA`. Both input hashes matched. The build retained 997 development rows, 1,012 primary evaluation rows and 2,974 secondary rows with four nonblank fields each. No rows needed exclusion. The [initial automated review](AI_USAGE.md#tokenizer-audit) covered the first, middle and last records in each split, keyed by the [corpus manifest](partA/results/corpus_manifest.json).
+I ran `python prepare_corpus.py` from `Sajjad-Chaus/partA`. Both input hashes matched. The build retained 997 development rows, 1,012 primary evaluation rows and 2,974 secondary rows with four nonblank fields each. No rows needed exclusion. The [initial automated review](AI_USAGE.md#tokenizer-audit) covered the first, middle and last records in each split, keyed by the [corpus manifest](partA/results/corpus_manifest.json).
 
 - FLORES dev 1, 499 and 997 all covered the same topics across languages. Tamil dev 1 appears to end partway through a price. Development data stays out of the estimates.
 - FLORES devtest 1, 507 and 1012 concerned mice, accounts of children in the wild and workplace decisions. Tamil 1 has repeated quotes. Hindi 507 appears to differ on the sense of “brought up”. These spot checks can identify obvious row shifts but cannot certify translation quality.
-- MASSIVE test IDs 0, 8559 and 17179 covered an alarm, calendar check and email. The final example changes the sender's name between locales. Keep the sources separate and avoid claiming exact translation equivalence for MASSIVE.
+- MASSIVE test IDs 0, 8559 and 17179 covered an alarm, calendar check and email. The final example changes the sender's name between locales. I’ll keep the sources separate and avoid claiming exact translation equivalence for MASSIVE.
 
 ### First scores
 
-All four tokenizers reproduced the prepared text after encoding and decoding each development item. I ran `python evaluate.py` on the two evaluation splits. All 63,776 evaluation cases passed the same check. The Hindi ratio on FLORES ranged from 1.5721× to 7.4208×. The tokenizer ordering also held for the localized requests. This supports investigating tokenizer choice before setting any language budget. Another surprise was that NFC changed 93 Hindi strings on FLORES devtest after trimming, despite zero changes in the starter data. Check its numerical effect and repeat the original isolated controls on the larger sets.
+All four tokenizers reproduced the prepared text after encoding and decoding each development item. I ran `python evaluate.py` on the two evaluation splits. All 63,776 evaluation cases passed the same check. The Hindi ratio on FLORES ranged from 1.5721× to 7.4208×. The tokenizer ordering also held for the localized requests. This supports investigating tokenizer choice before setting any language budget. Another surprise was that NFC changed 93 Hindi strings on FLORES devtest after trimming, despite zero changes in the starter data. I’ll check its numerical effect and repeat the original isolated controls on the larger sets.
 
 ### Sensitivity checks and rerun
 
@@ -163,7 +165,7 @@ I’ll keep the four results fixed, check XLM-R separately for unknown IDs and m
 
 ### Alignment sample
 
-I ran `python verify_controls.py --show-sample` from `your-submission/partA/`. The automated review covered all four texts for each additional row. At this point I had no independent human ratings.
+I ran `python verify_controls.py --show-sample` from `Sajjad-Chaus/partA/`. The automated review covered all four texts for each additional row. At this point I had no independent human ratings.
 
 - FLORES devtest IDs 659, 616, 530, 635, 301, 86, 172, 198, 877, 850, 893 and 797 showed similar topics. The English sense of reduced growth in 530 appears closer to increased depression in Hindi. The repeated instruction in 198 loses some directional detail in Hindi.
 - MASSIVE test IDs 5623, 5579, 7894, 9956, 3960, 16874, 3128, 3568, 10915, 4268, 2386, 11502, 14170, 12073, 13400, 5840, 12381 and 6178 covered all 18 scenarios. ID 12381 changes the train route. ID 16874 appears to ask for email addresses in Tamil versus phone numbers in English. In 14170 the brand name appears to be interpreted as conversation in Hindi and the Tamil entry appears to be just a name.
@@ -172,7 +174,7 @@ I ran `python verify_controls.py --show-sample` from `your-submission/partA/`. T
 
 ### A2 evidence index
 
-All commands below use the same environment and directory. Values are Hindi/English GPT-2 fertility unless otherwise specified. Compare each standalone variant directly to v0.
+All commands below use the same environment and directory. Values are Hindi/English GPT-2 fertility unless otherwise specified. I compared each standalone variant directly to v0.
 
 | Command | Before → after | Reason |
 | --- | --- | --- |
@@ -200,17 +202,17 @@ I rated 30 fresh English–Hindi pairs without suggested answers. The local work
 
 I marked 12/12 FLORES and 9/18 MASSIVE pairs as preserving meaning. On MASSIVE I marked two localized, four changed and three unsure. I was the only reviewer. Some changes to names or locations could count as localization. I kept my original ratings and the full corpus. After seeing the results I decided to check the effect of excluding first the four changed IDs, then all nine I hadn’t rated as preserving meaning, from both languages.
 
-**Result** — I ran `python hindi_review.py` from `your-submission/partA/`. The [review file](partA/results/hindi_review.csv) contains only IDs, domains and decisions. Removing MASSIVE IDs 5552, 1995, 1176 and 13774 in the sensitivity calculation left 2,970 requests. The largest relative shift was +0.03145% for DeepSeek-R1, from 62,195 / 22,281 to 62,128 / 22,250. Removing all nine flagged or uncertain rows left 2,965 requests and moved the four ratios by at most 0.01308% in absolute relative terms. [All calculations](partA/results/hindi_sensitivity.csv)
+**Result** — I ran `python hindi_review.py` from `Sajjad-Chaus/partA/`. The [review file](partA/results/hindi_review.csv) contains only IDs, domains and decisions. Removing MASSIVE IDs 5552, 1995, 1176 and 13774 in the sensitivity calculation left 2,970 requests. The largest relative shift was +0.03145% for DeepSeek-R1, from 62,195 / 22,281 to 62,128 / 22,250. Removing all nine flagged or uncertain rows left 2,965 requests and moved the four ratios by at most 0.01308% in absolute relative terms. [All calculations](partA/results/hindi_sensitivity.csv)
 
 **Decision** — I kept all pairs and used FLORES for the main comparison. The flagged examples made little difference to the MASSIVE ratios. I can’t estimate the impact of other possible translation issues from my small English–Hindi sample.
 
 ## 14–15 December 2026 · Final Part A check
 
-Could the shorter Hindi words in the starter samples be an artifact of unmatched content? A preliminary count on aligned FLORES devtest gave the same direction. To make that check reproducible, extend `python fertility_ablate.py --aligned` with the same non-whitespace code point and whitespace word counts used by `--counts`. Compare v0 and case-preserved text and verify the existing results in a fresh environment.
+Could the shorter Hindi words in the starter samples be an artifact of unmatched content? A preliminary count on aligned FLORES devtest gave the same direction. To reproduce that check, I’ll extend `python fertility_ablate.py --aligned` with the same non-whitespace code point and whitespace word counts used by `--counts`. I’ll compare v0 and case-preserved text and verify the existing results in a fresh environment.
 
 **Result.** The [aligned controls](partA/results/aligned_controls.csv) gave 106,543 / 25,643 = 4.155 for Hindi versus 111,077 / 21,901 = 5.072 for English with case preserved. Hindi averaged 18.08% fewer code points per whitespace word, compared with 19.70% fewer on the starter samples. Lowercasing added one English code point on FLORES. In devtest row 943 the initial İ in İzmir becomes i plus a combining dot. The conclusion survives both casing choices.
 
-**Verification.** This check used a fresh Python 3.12.10 environment with 17 pinned packages, cached corpora and tokenizer files. Ran the default evaluation in a temporary output directory. Both CSVs matched byte for byte. Repeated `python fertility_ablate.py` with no flags, `--lines`, `--counts` and `--aligned`. All previous fields matched, including all 56 aligned rows. All 13 tests passed with `python -B -m unittest discover -s your-submission/partA -v`. All six starter hashes matched. The A4 memo fits an estimated one A4 page at 11 pt with one-inch margins. Markdown pagination depends on the renderer.
+**Verification.** This check used a fresh Python 3.12.10 environment with 17 pinned packages, cached corpora and tokenizer files. Ran the default evaluation in a temporary output directory. Both CSVs matched byte for byte. Repeated `python fertility_ablate.py` with no flags, `--lines`, `--counts` and `--aligned`. All previous fields matched, including all 56 aligned rows. All 13 tests passed with `python -B -m unittest discover -s Sajjad-Chaus/partA -v`. All six starter hashes matched. The A4 memo fits an estimated one A4 page at 11 pt with one-inch margins. Markdown pagination depends on the renderer.
 
 **Decision.** I froze [Part A](partA/memo.md) with FLORES as the primary evidence. The MASSIVE omissions test only the flagged examples. The bootstrap interval does not predict the deployed tokenizer's performance.
 
@@ -222,7 +224,7 @@ I suspect the batch-24 counter includes prompt tokens. I’ll check all 13 runs,
 
 ### B1–B4 · Reconciliation
 
-I ran `python -B your-submission/partB/capacity.py` from the project root against the original CSV and checked the calculations with `python -B -m unittest discover -s your-submission/partB -v`. [Derivations and long sweep](partB/analysis.md)
+I ran `python -B Sajjad-Chaus/partB/capacity.py` from the project root against the original CSV and checked the calculations with `python -B -m unittest discover -s Sajjad-Chaus/partB -v`. [Derivations and long sweep](partB/analysis.md)
 
 **Memory.** With 114,688 bytes per token, the decimal budget fits 25 full sequences and predicts 93.33% occupancy at 24. The log gives 93%. The binary-unit interpretations fit 28 or 29 and predict about 83% or 82%. Retain decimal GB. The long sweep peaks at 24, then 7 of 32 and 23 of 48 sequences are preempted. The match supports the cache explanation without identifying the scheduler's recovery policy.
 
@@ -234,13 +236,13 @@ I ran `python -B your-submission/partB/capacity.py` from the project root agains
 
 ### 15 December 2026 · Testing the limits of the Part B recommendation
 
-A review raised four questions about a smaller burst, FP8 cache storage, median inter-token timing and prompt recomputation. A preliminary calculation suggested that two waves could lose at batch 32. Reproduce both burst comparisons from the CSV and calculate how much extra time each can tolerate. Also check whether the decimal memory budget predicts peak usage to the displayed precision across **every** run without preemptions. Exclude preempted runs from this comparison because all their sequences may never be resident together.
+A review raised four questions about a smaller burst, FP8 cache storage, median inter-token timing and prompt recomputation. A preliminary calculation suggested that two waves could lose at batch 32. I’ll reproduce both burst comparisons from the CSV and calculate how much extra time each can tolerate. I’ll also check whether the decimal memory budget predicts peak usage to the displayed precision across **every** run without preemptions. I’ll exclude preempted runs from this comparison because all their sequences may never be resident together.
 
-**Result.** I repeated `python -B your-submission/partB/capacity.py`. At 32 the predicted split takes 97.46 s versus 94.71 s logged (−2.82% output rate). At 48 the split takes 122.32 s versus 151.41 s (+23.78%). A total delay of 29.09 s would erase the second gain. The decimal estimate matched 11/11 peaks within 0.005 utilization, versus 3/11 for each GiB interpretation.
+**Result.** I repeated `python -B Sajjad-Chaus/partB/capacity.py`. At 32 the predicted split takes 97.46 s versus 94.71 s logged (−2.82% output rate). At 48 the split takes 122.32 s versus 151.41 s (+23.78%). A total delay of 29.09 s would erase the second gain. The decimal estimate matched 11/11 peaks within 0.005 utilization, versus 3/11 for each GiB interpretation.
 
 **Revision.** I’d test the split at 48 and keep 32 as a counterexample. A rolling concurrency limit needs a separate experiment. FP8 could fit 51 full sequences before overhead, with throughput and quality still unknown. The median ITL illustration gives 249.82 decode tok/s, but cannot bound throughput or explain the 11.57 s timing gap. Replaying all seven preempted prompts once at 32 would add 25,088 positions. The log has no direct replay measurement. I chose usable KV token slots as my single B4 counter.
 
-**Verification.** I ran `python -B -m unittest discover -s your-submission/partB -v`. All seven tests passed, including unequal waves, the change in direction, memory units, timing, replay arithmetic and invalid inputs. I froze the calculations and tests here.
+**Verification.** I ran `python -B -m unittest discover -s Sajjad-Chaus/partB -v`. All seven tests passed, including unequal waves, the change in direction, memory units, timing, replay arithmetic and invalid inputs. I froze the calculations and tests here.
 
 ## 15 December 2026 · Review against the assignment
 
@@ -262,7 +264,7 @@ I want replies that sound like something a helpful person would say in the user'
 
 ### Part C · Local results and revision
 
-The first download of the 919 MB model stalled. The download resumed in chunks. The final SHA-256 matched the pinned release. From `your-submission/partC/pilot` I used `python -B generate.py --output replies.jsonl`, `python -B check.py replies.jsonl` and `python -B summary.py`. The [pilot instructions](partC/pilot/README.md) use a separate output file so the original remains intact.
+The first download of the 919 MB model stalled. The download resumed in chunks. The final SHA-256 matched the pinned release. From `Sajjad-Chaus/partC/pilot` I used `python -B generate.py --output replies.jsonl`, `python -B check.py replies.jsonl` and `python -B summary.py`. The [pilot instructions](partC/pilot/README.md) use a separate output file so the original remains intact.
 
 **Result.** The neutral, style-prompt and rewrite steps produced 1,652, 1,724 and 1,626 tokens respectively across 24 requests. The full rewrite path therefore generated 3,278 tokens. The style instruction added 15 input tokens per request. The five checks flagged 7, 10 and 6 replies respectively. The rewriter left 17 replies identical to the neutral text. A low flag count alone would have been misleading.
 
@@ -272,7 +274,7 @@ The first download of the 919 MB model stalled. The download resumed in chunks. 
 
 ### 15 December 2026 · My blind Hindi review
 
-**Question.** Could I actually send any of the messages that passed the checks? I rated each shuffled Hindi reply before looking at the method labels. I kept my free-text notes outside the submission. The export matched the worksheet digest, the rendered text and the seeded shuffle. Run `python -B your-submission/partC/pilot/summary.py` from the project root for the comparison.
+**Question.** Could I actually send any of the messages that passed the checks? I rated each shuffled Hindi reply before looking at the method labels. I kept my free-text notes outside the submission. The export matched the worksheet digest, the rendered text and the seeded shuffle. I used `python -B Sajjad-Chaus/partC/pilot/summary.py` from the project root for the comparison.
 
 **Result.** I chose “None usable” on all four tasks. I marked 8 major issues and 4 minor issues across 12 slots. The automated checks flagged only the style-prompt train reply. All four rewrites duplicated the neutral replies, leaving 8 distinct texts. In the library case, every answer preserved both numbers and still asked me to write the notice. The [ratings and examples](partC/pilot/README.md) show why preserving the numbers wasn’t enough.
 
@@ -294,7 +296,7 @@ The 2.50 GB GGUF matched the pinned SHA-256 after retrying interrupted downloads
 
 I generated 48 direct replies and 24 rewrites. I prepared the Hindi worksheet as soon as the first eight direct answers were ready, then verified that rerunning those four rewrites with the full set gave the same worksheet and shuffle. I kept the first review separate.
 
-My prediction about copying held on this sample. Exact copies of the request in the neutral arm fell from 6/24 to 3/24. What surprised me was the length. The two direct arms together hit the 96-token ceiling 24/48 times, up from 10/48. This makes it hard to tell if an incomplete response is a problem with the model or the budget. I kept the limit fixed for comparability. I won't count fewer copies as evidence of better tone. Run `python -B your-submission/partC/pilot/summary.py --round2` for the [second-run counts](partC/pilot/README.md).
+My prediction about copying held on this sample. Exact copies of the request in the neutral arm fell from 6/24 to 3/24. What surprised me was the length. The two direct arms together hit the 96-token ceiling 24/48 times, up from 10/48. This makes it hard to tell if an incomplete response is a problem with the model or the budget. I kept the limit fixed for comparability. I won't count fewer copies as evidence of better tone. I used `python -B Sajjad-Chaus/partC/pilot/summary.py --round2` for the [second-run counts](partC/pilot/README.md).
 
 ### 15 December 2026 · My second blind Hindi review
 
@@ -312,7 +314,7 @@ I’ll check how many previously capped replies reach a stop token, whether the 
 
 ### 15 December 2026 · Third run and Hindi review
 
-All 24 direct answers that previously stopped below 96 tokens stayed identical. Of the 24 that reached the old limit, 18 stopped within the new budget. The style prompt generated 3,020 tokens across 24 tasks, up from 2,108. The [paired results and ratings](partC/pilot/README.md) are reproducible with `python -B your-submission/partC/pilot/summary.py --round3`.
+All 24 direct answers that previously stopped below 96 tokens stayed identical. Of the 24 that reached the old limit, 18 stopped within the new budget. The style prompt generated 3,020 tokens across 24 tasks, up from 2,108. The [paired results and ratings](partC/pilot/README.md) are reproducible with `python -B Sajjad-Chaus/partC/pilot/summary.py --round3`.
 
 I chose the style reply for the fee, library hours and booking. I chose “None usable” for the train after receiving [help interpreting the replies](AI_USAGE.md#conversational-replies) while labels were hidden. All three selections finished. A separate check found that the fee reply invented a free-delivery policy and the booking reply promised completion soon. Neither claim came from the request. Both passed every automated check. I kept my selections unchanged. In the FLM-4B test I’d have the reviewer check any added promises or conditions before choosing a preferred reply.
 
@@ -328,11 +330,11 @@ I ran the model regeneration stage of `--full` separately with the cached weight
 
 ### 15 December 2026 · Revising the Part C decision
 
-**Serving work.** I had focused on the cost of the extra instruction. Comparing the two direct methods within round three showed a larger change in generated length. Run `python partC/pilot/summary.py --round3` from this directory. The instruction added 360 input tokens and the replies added 843 generated tokens across 24 matched requests. The 38.7% increase applies to this capped Qwen run. For FLM-4B I’d agree on the latency budget before testing and measure p95 end-to-end time for both prompts under the same load.
+**Serving work.** I had focused on the cost of the extra instruction. Comparing the two direct methods within round three showed a larger change in generated length. I ran `python partC/pilot/summary.py --round3` from this directory. The instruction added 360 input tokens and the replies added 843 generated tokens across 24 matched requests. The 38.7% increase applies to this capped Qwen run. For FLM-4B I’d agree on the latency budget before testing and measure p95 end-to-end time for both prompts under the same load.
 
 **Review time.** My original plan used all ten hours in week two. At 100 seconds a pair, 400 pairs would take 11 hours 7 minutes. I’d freeze the prompt by day 4 and keep the day-one sample separate. Week one has 60 development pairs plus 160 fresh comparisons. Week two has 240 fresh comparisons. At 90 seconds per pair this leaves 4.5 and 4 hours for calibration and rechecks. Even at 120 seconds it leaves 2 hours 40 minutes and 2 hours. I’d keep week three for disputed cases and launch review, with no tuning on the scored set.
 
-**Scoring proposal for FLM-4B.** Judge both replies independently against the request before revealing the method. A false confirmation or invented commitment is critical. An omitted fee, wrong language or unfinished task is major. Awkward phrasing alone is minor if meaning and usability survive. Reject critical and major errors before comparing tone. A sole eligible reply wins. If both qualify, choose the more natural one or tie. Keep neither and unsure in the denominator. After unblinding, count a new major error when the candidate fails a requirement the baseline met. The proposed limit of four affected pairs out of 200 is 2% per language. A critical candidate error stops that language immediately. These are proposed thresholds for the new evaluation. I kept the original pilot ratings unchanged.
+**Scoring proposal for FLM-4B.** I’d ask the reviewer to judge both replies independently against the request before revealing the method. A false confirmation or invented commitment is critical. An omitted fee, wrong language or unfinished task is major. Awkward phrasing alone is minor if meaning and usability survive. I’d reject replies with critical or major errors before comparing tone. A sole eligible reply wins. If both qualify, the reviewer picks the more natural one or records a tie. I’d keep neither and unsure in the denominator. After unblinding, I’d count a new major error when the prompted reply fails a requirement the baseline met. The proposed limit of four affected pairs out of 200 is 2% per language. A critical error in the prompted reply stops that language immediately. These are proposed thresholds for the new evaluation. I kept the original pilot ratings unchanged.
 
 **Training alternative.** The illustrative SFT workload of 5.12 million training tokens divided by 336 GPU-hours needs at least 4.23 training tokens/s if every second goes to training. Generation, evaluation and setup would reduce the available time. I have no measured training rate. My stronger concern is supervision quality. Reviewing 250 pairs at 90 seconds each costs 6.25 hours for a sample, and the reviewer can assess only Hindi and Kannada.
 
@@ -340,11 +342,11 @@ I ran the model regeneration stage of `--full` separately with the cached weight
 
 I originally chose usable KV slots for B4. That would check how many sequences fit, but a server that restores cached state and one that recomputes the prompt could have the same capacity. I moved the slot check to B1 and chose prompt positions actually processed for B4.
 
-Running `python -B your-submission/partB/capacity.py` from the project root gives a control of 86,016 positions at long batch 24. At batch 32, the same 114,688 submitted positions could require 139,776 executions if all seven preempted sequences replayed their prompts once. The [new test](partB/test_capacity.py) holds batch 32 fixed and changes the assumed number of preempted sequences to zero and four, yielding 114,688 and 129,024. These are hypothetical counts. The CSV records distinct sequences preempted at least once, so it cannot establish how many prompt positions ran again. A near-baseline count would weaken the replay explanation even if the cache were still full.
+Running `python -B Sajjad-Chaus/partB/capacity.py` from the project root gives a control of 86,016 positions at long batch 24. At batch 32, the same 114,688 submitted positions could require 139,776 executions if all seven preempted sequences replayed their prompts once. The [new test](partB/test_capacity.py) holds batch 32 fixed and changes the assumed number of preempted sequences to zero and four, yielding 114,688 and 129,024. These are hypothetical counts. The CSV records distinct sequences preempted at least once, so it cannot establish how many prompt positions ran again. A near-baseline count would weaken the replay explanation even if the cache were still full.
 
 ### 16 December 2026 · A third translation in the starter files
 
-The two-pair check above left out the Mysuru trip. Would adding it change the conclusion? From `your-submission/partA/`, I ran `python fertility_ablate.py --only v0 --eng-lines 4 5 8 --hin-lines 7 6 4` and repeated it with `--hin-lines 4 7 6`. Including Mysuru moved the two-pair result from 7.113402× to 6.225000×. Breaking all three matches left it at 6.225000×. Selection matters, and v0 cannot detect the order. I updated [A2](partA/analysis.md) and added a regression test for both orders. I also separated the empty-field bug from the choices of case and weighting. A change in the number alone doesn’t establish a bug.
+The two-pair check above left out the Mysuru trip. Would adding it change the conclusion? From `Sajjad-Chaus/partA/`, I ran `python fertility_ablate.py --only v0 --eng-lines 4 5 8 --hin-lines 7 6 4` and repeated it with `--hin-lines 4 7 6`. Including Mysuru moved the two-pair result from 7.113402× to 6.225000×. Breaking all three matches left it at 6.225000×. Selection matters, and v0 cannot detect the order. I updated [A2](partA/analysis.md) and added a regression test for both orders. I also separated the empty-field bug from the choices of case and weighting. A change in the number alone doesn’t establish a bug.
 
 ### 16 December 2026 · Does the average hide differences between tasks?
 

@@ -12,7 +12,7 @@
 
 **What counts as one example?** A shared ID has four texts, one per language. I scored 3,986 IDs (15,944 texts) with four tokenizers. That gives 63,776 counts. The 997 development IDs were for testing the pipeline only.
 
-[FLORES-200](https://github.com/facebookresearch/flores/blob/main/flores200/README.md) lets me compare translations of the same sentences. The primary set covers 281 article URLs, with 341 Wikinews, 351 Wikibooks and 320 Wikivoyage sentences. The development and evaluation splits share zero article URLs and zero identical raw sentences within each language. Run `python -B -m unittest test_corpus.CorpusTests.test_flores_dev_and_evaluation_are_disjoint` after [setup](../README.md).
+[FLORES-200](https://github.com/facebookresearch/flores/blob/main/flores200/README.md) lets me compare translations of the same sentences. The primary set covers 281 article URLs, with 341 Wikinews, 351 Wikibooks and 320 Wikivoyage sentences. The development and evaluation splits share zero article URLs and zero identical raw sentences within each language. I checked this with `python -B -m unittest test_corpus.CorpusTests.test_flores_dev_and_evaluation_are_disjoint` after [setup](../README.md).
 
 [Amazon MASSIVE 1.1](https://github.com/alexa/massive) covers 18 assistant scenarios. The median English request has six words versus 21 in FLORES. I kept these shorter, sometimes localized requests separate. In the [manifest](results/corpus_manifest.json), the 2,974 IDs include 2,970 distinct English texts and 2,945 distinct Hindi texts. Some wording repeats. Eight Hindi entries contain only ASCII characters, including Romanized Hindi and names. Two Kannada entries do too. I retained them. A locale label alone does not guarantee a particular script.
 
@@ -36,7 +36,7 @@ I rated 30 English–Hindi pairs without seeing suggested answers. I used four p
 
 I counted the transliterated “user friendly” in MASSIVE 1084 as preserving the meaning. In 5552, I flagged काम (work) where I expected कम (less). Some calls were less clear. I marked 13774 as changed because both locations differed, though the request still asks for a distance. Someone else might call that localization. I kept my [original ratings](results/hindi_review.csv).
 
-Run `python hindi_review.py` from this directory to verify the sample and [repeat the sensitivity analysis](results/hindi_sensitivity.csv). Omitting the four changed pairs from both sides moved the MASSIVE Hindi/English ratios by at most 0.032% relative to the full set. The largest change was DeepSeek-R1, from 2.79139× to 2.79227×. Omitting all nine reviewed pairs outside “same meaning” moved each ratio by less than 0.014%. These checks address only those specific rows. All primary estimates retain the complete splits.
+I ran `python hindi_review.py` from this directory to verify the sample and [repeat the sensitivity analysis](results/hindi_sensitivity.csv). Omitting the four changed pairs from both sides moved the MASSIVE Hindi/English ratios by at most 0.032% relative to the full set. The largest change was DeepSeek-R1, from 2.79139× to 2.79227×. Omitting all nine reviewed pairs outside “same meaning” moved each ratio by less than 0.014%. These checks address only those specific rows. All primary estimates retain the complete splits.
 
 **Limits.** I rated only 9 of 18 MASSIVE pairs as having the same meaning. I didn’t review the remaining 2,956 English–Hindi pairs, so dropping the nine flagged examples tells me little about possible differences elsewhere. I use FLORES for the headline comparison and MASSIVE to check whether the four tokenizers rank in the same order on localized requests. They do for each language. I had no human review for Kannada or Tamil. Neither benchmark tells me how often users switch languages, how long real chats and replies are, or how good the answers will be.
 
@@ -44,7 +44,7 @@ Run `python hindi_review.py` from this directory to verify the sample and [repea
 
 My headline number is **total input tokens in the target language divided by total English input tokens for the same message IDs, using the same tokenizer**. If I replay the same 1,012 requests, this ratio tells me how much input the model processes relative to English. I sum first because averaging individual ratios would give a two-token English request as much weight as a 50-token one. Translations can change both word count and byte length, so I use those units to explain the gap.
 
-Run `python evaluate.py --draws 10000 --seed 1337` from this directory after [setup](../README.md). **Read the tables from left to right.** The English column gives an actual token count per message. The other columns give multiples of that count. For example, GPT-2 averages 26.72 tokens per English FLORES sentence and 198.31 per Hindi sentence, a ratio of 7.42×.
+I ran `python evaluate.py --draws 10000 --seed 1337` from this directory after [setup](../README.md). The English column gives mean input tokens per message. The other columns give multiples of that count. For example, GPT-2 averages 26.72 tokens per English FLORES sentence and 198.31 per Hindi sentence, a ratio of 7.42×.
 
 Parentheses give 95% paired bootstrap intervals. I drew 10,000 new samples with replacement, keeping translations and tokenizer results together. I sampled whole FLORES articles because sentences in one article often share vocabulary. For MASSIVE I sampled request IDs. Repeated templates may make those intervals too narrow. The intervals describe variation within each source.
 
@@ -75,13 +75,13 @@ I repeated the same calculation within each [domain](results/domains.csv) using 
 | Date and time | 103 | 4,703 / 831 = 5.66× | 932 / 776 = 1.20× |
 | Recommendations | 94 | 6,652 / 812 = 8.19× | 1,258 / 791 = 1.59× |
 
-These are the lowest and highest MASSIVE scenarios for GPT-2 Hindi. The four tokenizers kept the same order by relative input demand in all 21 domains for each target language. The size of the gap still depends on the requests. Some scenarios have as few as 57 IDs, and content and localization vary together. I would measure the actual traffic mix before forecasting costs. The `ascii_only` field counts texts consisting entirely of ASCII characters. Sum it for a single tokenizer and language to avoid counting a text four times.
+These are the lowest and highest MASSIVE scenarios for GPT-2 Hindi. The four tokenizers kept the same order by relative input demand in all 21 domains for each target language. The size of the gap still depends on the requests. Some scenarios have as few as 57 IDs, and content and localization vary together. I would measure the actual traffic mix before forecasting costs. The `ascii_only` field counts texts consisting entirely of ASCII characters. I sum it for one tokenizer and language at a time to avoid counting each text four times.
 
-### How would we catch a bad forecast?
+### How would I catch a bad forecast?
 
-Run `python reproduce.py --quick` from the repository root. Treat the FLORES Hindi/English GPT-2 ratio as a prediction and the MASSIVE ratio as a separate observation. Using [the recorded totals](results/evaluation.csv), the signed percentage error is **100 × ((160,714 / 22,476) / (200,688 / 27,044) − 1) = −3.64%**. The observed ratio is lower than predicted. This is a check across two public datasets with different domains. It does not measure production error.
+I ran `python reproduce.py --quick` from the repository root. I treated the FLORES Hindi/English GPT-2 ratio as a prediction and the MASSIVE ratio as a separate observation. Using [the recorded totals](results/evaluation.csv), the signed percentage error is **100 × ((160,714 / 22,476) / (200,688 / 27,044) − 1) = −3.64%**. The observed ratio is lower than predicted. This is a check across two public datasets with different domains. It does not measure production error.
 
-In production I would first establish the reference with the deployed tokenizer. For each detected language and English, average the user-message token counts within each shared task category, then combine those means with the same task weights. Divide the language average by the English average. Equal weights across languages prevent a different mix of tasks from driving the comparison. Use the same preprocessing and exclude instructions, chat history and generated replies because the [forecast](memo.md) covers user text only.
+In production I would first establish the reference with the deployed tokenizer. For each detected language and English, I’d average the user-message token counts within each shared task category, then combine those means with the same task weights. I’d divide the language average by the English average. Equal weights across languages prevent a different mix of tasks from driving the comparison. I’d use the same preprocessing and exclude instructions, chat history and generated replies because the [forecast](memo.md) covers user text only.
 
 ### Check the denominator
 
@@ -98,7 +98,7 @@ With o200k_base, Hindi needs fewer tokens per byte yet more tokens per message. 
 
 ### Reconciling 5.89× with 7.42×
 
-Run `python fertility_ablate.py`, `python fertility_ablate.py --aligned` and `python verify_controls.py`. The first change replaces the sample, the second combines the three adjustments isolated in [A2](analysis.md), and the last changes the unit.
+I ran `python fertility_ablate.py`, `python fertility_ablate.py --aligned` and `python verify_controls.py`. The first change replaces the sample, the second combines the three adjustments isolated in [A2](analysis.md), and the last changes the unit.
 
 | GPT-2 calculation | Hindi / English | Difference from prior step |
 | --- | ---: | ---: |
@@ -120,7 +120,7 @@ Hindi uses 200,688 tokens for 337,439 bytes. Directly inspecting GPT-2 token byt
 
 ### Supplementary multilingual control
 
-I included [XLM-R base](https://huggingface.co/FacebookAI/xlm-roberta-base) as a multilingual SentencePiece comparison. On FLORES, XLM-R used **1.40, 1.49, 2.58 and 2.47 tokens per whitespace word** for English, Hindi, Kannada and Tamil respectively. Its Hindi/English ratio is about 1.06× per word and 1.25× per message. Run `python verify_controls.py` for the [rates per byte, word and message](results/coverage.csv). The table shows message ratios relative to English with the same paired bootstrap.
+I included [XLM-R base](https://huggingface.co/FacebookAI/xlm-roberta-base) as a multilingual SentencePiece comparison. On FLORES, XLM-R used **1.40, 1.49, 2.58 and 2.47 tokens per whitespace word** for English, Hindi, Kannada and Tamil respectively. Its Hindi/English ratio is about 1.06× per word and 1.25× per message. I ran `python verify_controls.py` for the [rates per byte, word and message](results/coverage.csv). The table shows message ratios relative to English with the same paired bootstrap.
 
 | Source | Hindi | Kannada | Tamil | Unknown tokens |
 | --- | ---: | ---: | ---: | ---: |

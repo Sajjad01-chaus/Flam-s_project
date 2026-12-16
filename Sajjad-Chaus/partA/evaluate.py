@@ -1,4 +1,4 @@
-"""Measure the token demand of shared messages within each domain."""
+"""I compare input tokens on the same messages within each dataset."""
 
 import argparse
 import csv
@@ -23,7 +23,7 @@ Record = dict[str, str | int | float]
 def paired_interval(
     totals: Counts, draws: int, seed: int
 ) -> NDArray[np.float64]:
-    """Resample entire groups, using one set of indices across all model/language cells."""
+    """I reuse each group draw across tokenizers and languages to keep translations paired."""
     rng = np.random.default_rng(seed)
     n, models, languages = totals.shape
     ratios = np.empty((draws, models, languages))

@@ -1,4 +1,4 @@
-"""Screen stored replies for observable failures. No automatic style verdict."""
+"""I use these checks to flag replies for review. I assess tone separately."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Run the 4B pilot in two stages, keeping the original 0.6B rewriter."""
+"""I use the 4B model for both direct replies and the original 0.6B model for rewriting."""
 
 import argparse
 import json

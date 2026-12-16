@@ -1,4 +1,4 @@
-"""Inspect the two public candidate archives without extracting or modifying them."""
+"""I inspect the two public archives in place to preserve the original files."""
 
 import argparse
 import csv

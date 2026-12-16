@@ -1,4 +1,4 @@
-"""Check protocol, stored results, and limits of automated screening."""
+"""I check the pilot protocol, the saved results and cases the automatic checks miss."""
 
 import json
 import unittest

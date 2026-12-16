@@ -6,7 +6,7 @@
 
 ## One change at a time
 
-I compared each change with v0. Only the last row combines changes. EN and HI are tokens per word. Percentages use unrounded Hindi/English ratios. The last column compares tokens per Unicode code point, which the report calls tokens per character. Run the commands from `your-submission/partA/` after [setup](../README.md).
+I compared each change with v0. Only the last row combines changes. EN and HI are tokens per word. Percentages use unrounded Hindi/English ratios. The last column compares tokens per Unicode code point, which the report calls tokens per character. I ran the commands from `Sajjad-Chaus/partA/` after [setup](../README.md).
 
 The [unrounded means](results/v0_precision.txt) give 5.887148×. Dividing the displayed 7.45 by 1.27 gives 5.866142×. The difference comes from rounding.
 
@@ -26,7 +26,7 @@ python fertility_ablate.py --counts
 python fertility_ablate.py --line-counts
 ```
 
-The [ratios](results/ablations.csv), [totals and changed-line counts](results/counts.csv) and [individual counts](results/lines.csv) preserve the evidence. Use `--lines` locally to include the supplied sample text. Ratios use full precision. The default applies NFC, lowercases each stripped nonblank line, splits on literal spaces and averages line rates, just like [the original run](results/v0_stdout.txt).
+The [ratios](results/ablations.csv), [totals and changed-line counts](results/counts.csv) and [individual counts](results/lines.csv) preserve the evidence. I use `--lines` locally to include the supplied sample text. Ratios use full precision. The default applies NFC, lowercases each stripped nonblank line, splits on literal spaces and averages line rates, just like [the original run](results/v0_stdout.txt).
 
 ### 1. Repeated spaces create empty words
 
@@ -59,7 +59,7 @@ All 20 source lines were already NFC. Removing normalization changed zero texts 
 
 The original functions and the audit agree for seeds 1337, 0 and 42. This deterministic benchmark has no sampling step. Both checks leave the ratio unchanged, so neither justifies a defect claim here.
 
-The NFC result depends on the text. On FLORES devtest, NFC changed [93 of 1,012 trimmed Hindi strings](results/corpus_manifest.json). With case preserved, disabling NFC reduced [Hindi GPT-2 tokens](results/evaluation.csv) from 200,688 to 200,467 (−221, or −0.11%). English stayed at 27,044. The effect is small on this corpus and zero on the starter lines. Reproduce with `python prepare_corpus.py` and `python evaluate.py --draws 10000 --seed 1337`.
+The NFC result depends on the text. On FLORES devtest, NFC changed [93 of 1,012 trimmed Hindi strings](results/corpus_manifest.json). With case preserved, disabling NFC reduced [Hindi GPT-2 tokens](results/evaluation.csv) from 200,688 to 200,467 (−221, or −0.11%). English stayed at 27,044. The effect is small on this corpus and zero on the starter lines. I checked this with `python prepare_corpus.py` and `python evaluate.py --draws 10000 --seed 1337`.
 
 ## Does the character metric confirm the cost claim?
 
@@ -67,7 +67,7 @@ The NFC result depends on the text. On FLORES devtest, NFC changed [93 of 1,012 
 
 The report predicts longer Hindi words. Counting non-whitespace code points including punctuation gives **238/61 = 3.902 for Hindi and 379/78 = 4.859 for English**. The Hindi average is about 20% lower on these samples. This contradicts that proposed explanation within the sample. It cannot establish a general property of either language.
 
-**Does the result survive matching the content?** Run `python fertility_ablate.py --aligned`. For each language, divide `non_space_codepoints` by `whitespace_words` in the [FLORES devtest rows](results/aligned_controls.csv). Use the same whitespace rule even when v0 counts empty fields.
+**Does the result survive matching the content?** I ran `python fertility_ablate.py --aligned`. For each language, I divided `non_space_codepoints` by `whitespace_words` in the [FLORES devtest rows](results/aligned_controls.csv). I used the same whitespace rule even when v0 counts empty fields.
 
 | Text across 1,012 matched messages | English | Hindi | Hindi relative to English |
 | --- | ---: | ---: | ---: |
@@ -108,4 +108,4 @@ python fertility_ablate.py --only v0 --eng-lines 4 5 8 --hin-lines 4 7 6
 
 Both orders give 1.269841 English and 7.904762 Hindi tokens per word. The script averages each language independently, so breaking all three pairs changes the ratio by zero. Selecting these three messages instead of all ten raises the ratio by 0.337852×. That difference shows sensitivity to content selection. It cannot isolate the bias due to mismatching.
 
-**Follow-up on the prepared corpora** — Run `python fertility_ablate.py --aligned` to reproduce [all 56 control rows](results/aligned_controls.csv). Literal-space splitting **understated** Kannada/English fertility on FLORES. It counted 377 extra Kannada fields (16,477 instead of 16,100) while English stayed at 21,901. Dividing the same Kannada token counts by larger word counts lowered its line mean. Fixing only the counter left the 367,388 Kannada GPT-2 tokens unchanged and took the ratio from 17.5318× to 17.8809×. The correction raises the original by 1.99%. Equivalently, the original was 1.95% below the corrected value. The same change on MASSIVE left the ratio at 17.5626×. See [the matched comparison](corpus.md) for the effect of changing the tokenizer and the unit.
+**Follow-up on the prepared corpora** — I ran `python fertility_ablate.py --aligned` to reproduce [all 56 control rows](results/aligned_controls.csv). Literal-space splitting **understated** Kannada/English fertility on FLORES. It counted 377 extra Kannada fields (16,477 instead of 16,100) while English stayed at 21,901. Dividing the same Kannada token counts by larger word counts lowered its line mean. Fixing only the counter left the 367,388 Kannada GPT-2 tokens unchanged and took the ratio from 17.5318× to 17.8809×. The correction raises the original by 1.99%. Equivalently, the original was 1.95% below the corrected value. The same change on MASSIVE left the ratio at 17.5626×. See [the matched comparison](corpus.md) for the effect of changing the tokenizer and the unit.

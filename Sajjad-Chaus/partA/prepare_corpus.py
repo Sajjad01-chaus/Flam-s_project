@@ -1,4 +1,4 @@
-"""Build aligned, unmodified four-language records from pinned publisher archives."""
+"""I keep the raw translations together and defer normalization until evaluation."""
 
 import argparse
 import csv

@@ -1,4 +1,4 @@
-"""Reconcile the supplied FLM-4B L4 sweeps. All memory arithmetic uses bytes."""
+"""I use bytes throughout the L4 capacity calculations and convert units for display."""
 
 import argparse
 import csv

@@ -1,4 +1,4 @@
-"""Pinned plain-text tokenizers. No model weights or repository code are loaded."""
+"""I load pinned tokenizer files without model weights or remote code."""
 
 import hashlib
 import os

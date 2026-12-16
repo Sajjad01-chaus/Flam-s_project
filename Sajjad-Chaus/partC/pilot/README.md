@@ -10,7 +10,7 @@
 
 Each round covered 24 requests × three replies. The rewriter received the neutral reply from that round. I estimated synthetic training costs separately. I didn’t train a model.
 
-The [one-page memo](../memo.md) proposes an FLM-4B experiment. This optional pilot uses Qwen to test the review process and measure token counts. To check the evidence without GPU access, run `python -B your-submission/partC/pilot/summary.py --round3` from the project root. [Round three](#third-run-with-a-192-token-limit) supports the cost comparison. The custom GPU runner is only needed for fresh 4B generation.
+My [one-page memo](../memo.md) proposes an FLM-4B experiment. This optional pilot uses Qwen to test the review process and measure token counts. To check the evidence without GPU access, I use `python -B Sajjad-Chaus/partC/pilot/summary.py --round3` from the project root. [Round three](#third-run-with-a-192-token-limit) supports the cost comparison. The custom GPU runner is only needed for fresh 4B generation.
 
 I used four synthetic message-writing tasks across Hindi, Kannada, Tamil, Telugu, Bengali and Marathi. Each request asks for a message in the target language. A model has to preserve a delay, a fee, library hours or an unconfirmed booking while choosing an appropriate tone. The translations have yet to be checked by speakers of all six languages.
 
@@ -44,16 +44,16 @@ For the library task, every answer kept 9 and 6 but repeated “इसका ए
 <details>
 <summary>Reproduce round one manually</summary>
 
-To verify the counts using only the saved evidence, run `python -B your-submission/partC/pilot/summary.py` from the project root. It joins the 72 stored replies to the five flags and checks row order. After seeing the first few outputs I added two comparisons to this summary. I count verbatim copies of the user request after trimming and exact matches to the neutral reply. These are separate from the five original flags.
+To verify the counts using only the saved evidence, I ran `python -B Sajjad-Chaus/partC/pilot/summary.py` from the project root. It joins the 72 stored replies to the five flags and checks row order. After seeing the first few outputs I added two comparisons to this summary. I count verbatim copies of the user request after trimming and exact matches to the neutral reply. These are separate from the five original flags.
 
 The same command checks the [Hindi ratings](hindi_ratings.json) against the SHA-256 of the original Hindi reply records and reconstructs the A/B/C order with seed 20261215. The ratings file omits my free-text notes. The ratings apply only to the original outputs. A new generation needs a fresh review.
 
-The [requests](cases.json), [replies](replies.jsonl) and [flags](replies.checks.csv) can be read without installing anything. For a fresh run, use a separate Python 3.12 environment from the project root. The commands download about 1.06 GB of public model files once. I used the CPU execution provider with five inference threads. No prompts go to an inference API.
+The [requests](cases.json), [replies](replies.jsonl) and [flags](replies.checks.csv) can be read without installing anything. For a fresh run, I use a separate Python 3.12 environment from the project root. The commands download about 1.06 GB of public model files once. I used the CPU execution provider with five inference threads. No prompts go to an inference API.
 
 ```powershell
 py -3.12 -m venv .cache/pilot-env
 $py = (Resolve-Path .cache/pilot-env/Scripts/python.exe).Path
-$pilot = 'your-submission/partC/pilot'
+$pilot = 'Sajjad-Chaus/partC/pilot'
 & $py -m pip install -r "$pilot/requirements.txt"
 New-Item -ItemType Directory -Force .cache/partC | Out-Null
 $q = 'https://huggingface.co/onnx-community/Qwen3-0.6B-ONNX/resolve/79346d370dfae34801d26993fda9ae2372900fd0'
@@ -67,7 +67,7 @@ curl.exe -fL "$e/tokenizer.json" -o .cache/partC/e5.json
 & $py -B -m unittest discover -s $pilot -v
 ```
 
-The scripts verify SHA-256 before loading weights. Generation needs a new output path each time. To check just the saved replies, copy `replies.jsonl` into the cache and run `check.py` on that copy. This needs only the E5 files. The checks CSV is written beside the input. Quantized inference can differ across CPUs and runtime versions.
+The scripts verify SHA-256 before loading weights. Generation needs a new output path each time. To check just the saved replies, I copy `replies.jsonl` into the cache and run `check.py` on that copy. This needs only the E5 files. The checks CSV is written beside the input. Quantized inference can differ across CPUs and runtime versions.
 
 </details>
 
@@ -130,11 +130,11 @@ I marked 3 of 12 replies correct and usable, 5 minor and 4 major. On the first r
 <details>
 <summary>Reproduce round two manually and inspect the GPU setup</summary>
 
-Run `python -B your-submission/partC/pilot/summary.py --round2` to verify the saved [replies](replies_4b.jsonl), [checks](replies_4b.checks.csv) and [ratings](hindi_ratings_4b.json) without downloading models. I shuffled the second Hindi worksheet separately with seed 241215. To check a completed export, append `--ratings PATH`. The script checks the SHA-256 of the Hindi records before decoding the labels.
+I ran `python -B Sajjad-Chaus/partC/pilot/summary.py --round2` to verify the saved [replies](replies_4b.jsonl), [checks](replies_4b.checks.csv) and [ratings](hindi_ratings_4b.json) without downloading models. I shuffled the second Hindi worksheet separately with seed 241215. To check a completed export, I append `--ratings PATH`. The script checks the SHA-256 of the Hindi records before decoding the labels.
 
 I used Python 3.12 on Windows, an RTX 4050 laptop GPU with 6 GB VRAM and the same CPU models as above. I used a small local implementation for this specific [Q4_K_M file](https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF). [The CUDA code](project.cu) multiplies the packed weights by the activations. [The Python code](qwen4.py) runs attention, normalization and greedy decoding with CPU PyTorch. It checks samples from each matrix against independently unpacked weights, then compares a cached, padded calculation with an unpadded forward pass. These checks don't establish bitwise equivalence with another runtime.
 
-Use the same environment and cached tokenizer, 0.6B model and E5 files as above. The additional download is about 2.50 GB for the weights plus the Python packages. This optional runner targets Windows and CUDA compute capability 8.9. The two stages use separate processes to release memory between models. Pick fresh output paths each time.
+I used the same environment and cached tokenizer, 0.6B model and E5 files as above. The additional download is about 2.50 GB for the weights plus the Python packages. This optional runner targets Windows and CUDA compute capability 8.9. The two stages use separate processes to release memory between models. I use fresh output paths for each run.
 
 ```powershell
 & $py -m pip install -r "$pilot/requirements-round2.txt"
@@ -176,9 +176,9 @@ I marked 5 of 12 replies usable, 1 minor and 6 major. Method names were hidden. 
 
 ### Reproduce the third run
 
-Run `python -B your-submission/partC/pilot/summary.py --round3` to check the saved [replies](replies_4b_192.jsonl), [flags](replies_4b_192.checks.csv), ratings and paired counts offline. The worksheet used seed 319215. The script checks the digest of the Hindi replies before recovering the shuffled labels. It accepts a matching export via `--ratings PATH`.
+I ran `python -B Sajjad-Chaus/partC/pilot/summary.py --round3` to check the saved [replies](replies_4b_192.jsonl), [flags](replies_4b_192.checks.csv), ratings and paired counts offline. The worksheet used seed 319215. The script checks the digest of the Hindi replies before recovering the shuffled labels. It accepts a matching export via `--ratings PATH`.
 
-For fresh inference, use the second-run environment and cached weights with new file paths. Both stages must specify the same limit. The default remains 96 for round two.
+For fresh inference, I use the second-run environment and cached weights with new file paths. Both stages must specify the same limit. The default remains 96 for round two.
 
 ```powershell
 & $py -B "$pilot/second_run.py" --limit 192 --direct .cache/partC/new-direct-192.jsonl

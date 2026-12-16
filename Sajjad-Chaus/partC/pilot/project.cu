@@ -1,4 +1,4 @@
-// GGUF Q4_K and Q6_K matrix products for the local Qwen checkpoint.
+// I use these kernels for the Q4_K and Q6_K weights in the local Qwen checkpoint.
 using Byte = unsigned char;
 
 __device__ float half_value(const Byte* p) {

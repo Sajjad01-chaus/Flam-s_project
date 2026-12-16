@@ -1,4 +1,4 @@
-"""Use NVIDIA's CUDA Driver and NVRTC for the packed Qwen projection matrices."""
+"""I use NVIDIA's CUDA Driver and NVRTC for the packed Qwen projection matrices."""
 
 import ctypes as ct
 import os

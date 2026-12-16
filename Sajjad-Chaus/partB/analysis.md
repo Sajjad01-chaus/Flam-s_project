@@ -2,7 +2,7 @@
 
 **One L4 delivered about 201 generated tokens/s at batch 24**, the highest rate in the long-prompt sweep. The displayed 1,607.4 tokens/s includes the input. I’d test two groups of 24 for a burst of 48. The same approach slows a burst of 32 in my calculation.
 
-Run `python -B your-submission/partB/capacity.py` from the repository root. The [calculations](capacity.py) use `model_spec.md` and all 13 runs in `bench_log.csv` from `starter_kit/bench/`. Read `output/s` for goodput, the number of generated tokens divided by the full run time including prompt processing. Compare `demand` (space needed if all sequences finish together) with `peak` (observed cache utilization). The split and replay scenarios are predictions.
+I ran `python -B Sajjad-Chaus/partB/capacity.py` from the repository root. The [calculations](capacity.py) use `model_spec.md` and all 13 runs in `bench_log.csv` from `starter_kit/bench/`. I use `output/s` for goodput, the number of generated tokens divided by the full run time including prompt processing. I compare `demand` (space needed if all sequences finish together) with `peak` (observed cache utilization). The split and replay scenarios are predictions.
 
 ## B1 · How many full sequences fit?
 
@@ -44,7 +44,7 @@ From 16 to 24, output rate rises even as the median gap between tokens grows. Fr
 
 The 32 **prompts alone** would require 32 × 3,584 × 114,688 = 13.15 GB if resident together without sharing. Full sequences at batches 32 and 48 would need 124% and 187% of the pool. Preemptions rise as cache usage plateaus, consistent with memory pressure. If the scheduler discards a request’s cached state, resuming it can require processing the same prompt again. I’d test that hypothesis in B4. The log alone cannot separate the time spent recomputing, restoring cached state, waiting or competing for compute.
 
-**Timing caveat.** In 12 of 13 rows, p95 E2E exceeds wall time. Even the single-request run says 12.864 s versus 10.94 s. That cannot hold if both measure the same start and completion window. Verify the harness timestamps before setting a latency target. The throughput arithmetic below uses the supplied wall times consistently.
+**Timing caveat.** In 12 of 13 rows, p95 E2E exceeds wall time. Even the single-request run says 12.864 s versus 10.94 s. That cannot hold if both measure the same start and completion window. I’d verify the harness timestamps before setting a latency target. The throughput arithmetic below uses the supplied wall times consistently.
 
 ### Which bursts benefit from splitting?
 
@@ -55,12 +55,12 @@ I modelled a simple change. I’d admit 24 requests, wait until they finish, the
 | 32 → 24 + 8 | 94.71 s | 61.16 + 36.30 = 97.46 s | 172.99 → 168.11 | **−2.82%** |
 | 48 → 24 + 24 | 151.41 s | 61.16 + 61.16 = 122.32 s | 162.31 → 200.92 | **+23.78%** |
 
-At 32 the split already loses 2.75 s. At 48 the estimated gain disappears if handoff and other delays add 29.09 s. That margin compares two schedules and cannot isolate the cost of preemption. The second group waits about 61 s for admission. Repeat both bursts with client-side queue time included, and test a rolling cap separately because it can refill slots before the first group finishes.
+At 32 the split already loses 2.75 s. At 48 the estimated gain disappears if handoff and other delays add 29.09 s. That margin compares two schedules and cannot isolate the cost of preemption. The second group waits about 61 s for admission. I’d repeat both bursts with client-side queue time included, and test a rolling cap separately because it can refill slots before the first group finishes.
 
 <details>
 <summary>Optional calculation for lower precision cache storage</summary>
 
-With FP16 weights unchanged, storing only the KV cache in FP8 halves its payload to 57,344 bytes/token or 224 MiB per full sequence. An unchanged 12.08 GB pool would fit 51 full sequences before scale and allocation overhead. Batch 48 would require 11.274 GB, leaving about 0.806 GB. Verify backend support, calibrate scales and check answer quality against FP16. Throughput remains unmeasured. [FP8 implementation example and scaling considerations](https://docs.vllm.ai/en/v0.10.1/features/quantization/quantized_kvcache.html)
+With FP16 weights unchanged, storing only the KV cache in FP8 halves its payload to 57,344 bytes/token or 224 MiB per full sequence. An unchanged 12.08 GB pool would fit 51 full sequences before scale and allocation overhead. Batch 48 would require 11.274 GB, leaving about 0.806 GB. I’d verify backend support, calibrate scales and check answer quality against FP16. Throughput remains unmeasured. [FP8 implementation example and scaling considerations](https://docs.vllm.ai/en/v0.10.1/features/quantization/quantized_kvcache.html)
 
 </details>
 
@@ -76,10 +76,10 @@ I found that `reported_tok_s` counts **(prompt + generated tokens) × requests /
 
 **Timing cross-check.** If all 24 sequences decoded continuously at the median 96.07 ms per token, they would emit 24 × 1,000 / 96.07 = **249.82 tok/s** during decode. This illustration gives no upper bound. Adding median TTFT to 511 median gaps gives 0.5005 + 511 × 0.09607 = 49.59 s, 11.57 s below wall time. Medians cannot reconstruct the last completion or the number of active requests over time. The gap cannot be assigned to prefill, especially given the timing inconsistency in B2.
 
-**Batch 16 reverses the conclusion.** The counter rises from 883.2 to 1,311.4 tok/s (+48.5%) going from short to long. Output accounts for one third of the short tokens and one eighth of the long ones. The generated rate falls from 16 × 256 / 13.91 = **294.46** to 16 × 512 / 49.97 = **163.94 tok/s** (−44.3%). Both input and output lengths change. The sweep cannot isolate prompt length or measure GPU utilization. Hold reply length and concurrency fixed in a prompt-length experiment and collect device telemetry.
+**Batch 16 reverses the conclusion.** The counter rises from 883.2 to 1,311.4 tok/s (+48.5%) going from short to long. Output accounts for one third of the short tokens and one eighth of the long ones. The generated rate falls from 16 × 256 / 13.91 = **294.46** to 16 × 512 / 49.97 = **163.94 tok/s** (−44.3%). Both input and output lengths change. The sweep cannot isolate prompt length or measure GPU utilization. I’d hold reply length and concurrency fixed in a prompt-length experiment and collect device telemetry.
 
 **Batch 48 misses the projection.** At the long workload's 1/8 output fraction, the report's 3,200 total tok/s would imply 400 generated tok/s. The log gives 1,298.5 total and 24,576 / 151.41 = **162.31 generated tok/s**, 59.4% below that prediction. Even the reported “best” of about 1,600 applies only to the long sweep. Short batch 64 reached 2,267.3 total and 755.72 generated tok/s. Neither peak establishes a rate for mixed traffic.
 
 ## B4 · Did preemption cause extra prompt work?
 
-I’d instrument the model executor to count **original prompt positions processed per run**. Include repeats and exclude padding and generated positions. With isolated traffic and prefix sharing disabled, I’d expect 24 × 3,584 = 86,016 at batch 24 without preemption. At batch 32, the baseline is 32 × 3,584 = 114,688. If seven sequences are again preempted and each replays its full prompt once, I’d expect **114,688 + 7 × 3,584 = 139,776 (+21.88%)**. A count near 114,688 despite preemptions would argue against substantial replay. I’d then investigate waiting or cache restoration. The count alone cannot tell me how much of the slowdown replay caused.
+I’d instrument the model executor to count **original prompt positions processed per run**. I’d include repeats and exclude padding and generated positions. With isolated traffic and prefix sharing disabled, I’d expect 24 × 3,584 = 86,016 at batch 24 without preemption. At batch 32, the baseline is 32 × 3,584 = 114,688. If seven sequences are again preempted and each replays its full prompt once, I’d expect **114,688 + 7 × 3,584 = 139,776 (+21.88%)**. A count near 114,688 despite preemptions would argue against substantial replay. I’d then investigate waiting or cache restoration. The count alone cannot tell me how much of the slowdown replay caused.

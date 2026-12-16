@@ -1,4 +1,4 @@
-"""Verify the English–Hindi sample and test sensitivity to the reviewed IDs."""
+"""I check the worksheet IDs before measuring how my English–Hindi ratings affect the ratios."""
 
 import csv
 import hashlib
