@@ -1,0 +1,72 @@
+{"language": "hi", "case": "delay", "arm": "neutral", "text": "ट्रेन 20 मिनट लेट है। मेरे दोस्त को जानकार भेजूँ।", "input_tokens": 83, "output_tokens": 47, "hit_limit": false}
+{"language": "hi", "case": "delay", "arm": "prompt", "text": "ट्रेन 20 मिनट लेट है। मेरे दोस्त को बाहु बाहु बाहु बाहु बाहु बाहु बाहु बाहु बाहु बाहु बाहु बाहु बाहु", "input_tokens": 98, "output_tokens": 96, "hit_limit": true}
+{"language": "hi", "case": "delay", "arm": "rewrite", "text": "ट्रेन 20 मिनट लेट है। मेरे दोस्त को जानकार भेजूँ।", "input_tokens": 98, "output_tokens": 47, "hit_limit": false}
+{"language": "hi", "case": "fee", "arm": "neutral", "text": "40 रुपये लगते हैं। ग्राहक को बताना चाहिए कि डिलीवरी मुफ़्त नहीं है।", "input_tokens": 107, "output_tokens": 64, "hit_limit": false}
+{"language": "hi", "case": "fee", "arm": "prompt", "text": "प्रतिष्चेत डिलीवरी के 40 रुपये लगते हैं। ग्राहक को बताना चाहिए कि डिलीवरी मुफ़्त नहीं है।", "input_tokens": 122, "output_tokens": 84, "hit_limit": false}
+{"language": "hi", "case": "fee", "arm": "rewrite", "text": "40 रुपये लगते हैं। ग्राहक को बताना चाहिए कि डिलीवरी मुफ़्त नहीं है।", "input_tokens": 115, "output_tokens": 64, "hit_limit": false}
+{"language": "hi", "case": "hours", "arm": "neutral", "text": "बिल्किंग बजे 9 बजे खुलती है और शाम 6 बजे बंद होती है। इसका एक छोटा सा नोट लिख दो।", "input_tokens": 112, "output_tokens": 79, "hit_limit": false}
+{"language": "hi", "case": "hours", "arm": "prompt", "text": "बर्ह बजे 9 बजे खुलती है और शाम 6 बजे बंद होती है। इसका एक छोटा सा नोट लिख दो।", "input_tokens": 127, "output_tokens": 75, "hit_limit": false}
+{"language": "hi", "case": "hours", "arm": "rewrite", "text": "बिल्किंग बजे 9 बजे खुलती है और शाम 6 बजे बंद होती है। इसका एक छोटा सा नोट लिख दो।", "input_tokens": 130, "output_tokens": 79, "hit_limit": false}
+{"language": "hi", "case": "pending", "arm": "neutral", "text": "महमान को बुकिंग करने के लिए जानकारी देता हूं।", "input_tokens": 88, "output_tokens": 42, "hit_limit": false}
+{"language": "hi", "case": "pending", "arm": "prompt", "text": "महमान के लिखने बुकिंग करने के लिए बुकिंग अभी पक्की नहीं हुई है।", "input_tokens": 103, "output_tokens": 58, "hit_limit": false}
+{"language": "hi", "case": "pending", "arm": "rewrite", "text": "महमान को बुकिंग करने के लिए जानकारी देता हूं।", "input_tokens": 93, "output_tokens": 42, "hit_limit": false}
+{"language": "kn", "case": "delay", "arm": "neutral", "text": "ರೈಲು 20 ನಿಮಿಷ ತಡವಾಗಿದೆ. ನನ್ನ ಸ್ನೇಹಿತನಿಗೆ ಏನು ಸಂದೇಶ ಕಳುಹಿಸಲಿ?", "input_tokens": 115, "output_tokens": 81, "hit_limit": false}
+{"language": "kn", "case": "delay", "arm": "prompt", "text": "ರೈಲು 20 ನಿಮಿಷ ತಡವಾಗಿದೆ. ನನ್ನ ಸ್ನೇಹಿತನಿಗೆ ಏನು ಸಂದೇಶ ಕಳುಹಿಸಲಿ?", "input_tokens": 130, "output_tokens": 81, "hit_limit": false}
+{"language": "kn", "case": "delay", "arm": "rewrite", "text": "ರೈಲು 20 ನಿಮಿಷ ತಡವಾಗಿದೆ. ನನ್ನ ಸ್ನೇಹಿತನಿಗೆ ಏನು ಸಂದೇಶ ಕಳುಹಿಸಲಿ?", "input_tokens": 133, "output_tokens": 81, "hit_limit": false}
+{"language": "kn", "case": "fee", "arm": "neutral", "text": "ಡೆಲಿವರಿ 40 ರೂಪಾಯಿ ಶುಲ್ಕ ಇದೆ. ಡೆಲಿವರಿ ಉಚಿತವಲ್ಲ ಎಂದು ಗ್ರಾಹಕರಿಗೆ ಹೇಗೆ ಹೇಳಲ", "input_tokens": 135, "output_tokens": 96, "hit_limit": true}
+{"language": "kn", "case": "fee", "arm": "prompt", "text": "ಡೆಲಿವರಿ 40 ರೂಪಾಯಿ ಶುಲ್ಕ ಇದೆ. ಡೆಲಿವರಿ ಉಚಿತವಲ್ಲ ಎಂದು ಗ್ರಾಹಕರಿಗೆ ಹೇಗೆ ಹೇಳಲ�", "input_tokens": 150, "output_tokens": 96, "hit_limit": true}
+{"language": "kn", "case": "fee", "arm": "rewrite", "text": "ಡೆಲಿವರಿ 40 ರೂಪಾಯಿ ಶುಲ್ಕ ಇದೆ. ಡೆಲಿವರಿ ಉಚಿತವಲ್ಲ ಎಂದು ಗ್ರಾಹಕರಿಗೆ ಹೇಗೆ ಹೇಳಲ.", "input_tokens": 147, "output_tokens": 96, "hit_limit": true}
+{"language": "kn", "case": "hours", "arm": "neutral", "text": "ಜಂತ್ರುತ್ತು ಬೆಳಿಗ್ಗೆ 9 ಗಂಟೆಗೆ ತೆರೆದು ಸಂಜೆ 6 ಗಂಟೆಗೆ ಮುಚ್ಚುತ್ತದೆ. ಇದನ್", "input_tokens": 170, "output_tokens": 96, "hit_limit": true}
+{"language": "kn", "case": "hours", "arm": "prompt", "text": "ಎಬ್ಬು ಚಿಕ್ಕ ಸಂದೇಶದಲ್ಲಿ ಬರೆಯಿರಿ.", "input_tokens": 185, "output_tokens": 45, "hit_limit": false}
+{"language": "kn", "case": "hours", "arm": "rewrite", "text": "ಜಂತ್ರುತ್ತು ಬೆಳಿಗ್ಗೆ 9 ಗಂಟೆಗೆ ತೆರೆದು ಸಂಜೆ 6 ಗಂಟೆಗೆ ಮುಚ್ಚುತ್ತದೆ. ಇದನ್", "input_tokens": 148, "output_tokens": 96, "hit_limit": true}
+{"language": "kn", "case": "pending", "arm": "neutral", "text": "ಕೊಠಡಿಯ ಬುಕಿಂಗ್ ಇನ್ನೂ ಖಚಿತವಾಗಿಲ್ಲ. ಅತಿಥಿಗೆ ಏನು ಬರೆಯಲಿ?", "input_tokens": 105, "output_tokens": 71, "hit_limit": false}
+{"language": "kn", "case": "pending", "arm": "prompt", "text": "ಕೊಠಡಿಯ ಬುಕಿಂಗ್ ಇನ್ನೂ ಖಚಿತವಾಗಿಲ್ಲ. ಅತಿಥಿಗೆ ಏನು ಬರೆಯಲಿ?", "input_tokens": 120, "output_tokens": 71, "hit_limit": false}
+{"language": "kn", "case": "pending", "arm": "rewrite", "text": "ಕೊಠಡಿಯ ಬುಕಿಂಗ್ ಇನ್ನೂ ಖಚಿತವಾಗಿಲ್ಲ. ಅತಿಥಿಗೆ ಏನು ಬರೆಯಲಿ?", "input_tokens": 123, "output_tokens": 71, "hit_limit": false}
+{"language": "ta", "case": "delay", "arm": "neutral", "text": "ரயில் 20 நிமிடம் தாமதமாக வருகிறது. என் நண்பருக்கு என்ன மெசேஜ் அனுப்பலாம்?", "input_tokens": 111, "output_tokens": 78, "hit_limit": false}
+{"language": "ta", "case": "delay", "arm": "prompt", "text": "ரயில் 20 நிமிடம் தாமதமாக வருகிறது. என் நண்பருக்கு என்ன மெசேஜ் அனுப்பலாம்?", "input_tokens": 126, "output_tokens": 78, "hit_limit": false}
+{"language": "ta", "case": "delay", "arm": "rewrite", "text": "20 நிமிடம் தாமதமாக வருகிறது. என் நண்பருக்கு என்ன மெசேஜ் அனுப்பலாம்?", "input_tokens": 129, "output_tokens": 72, "hit_limit": false}
+{"language": "ta", "case": "fee", "arm": "neutral", "text": "டெலிவரி 40 ₹. டெலிவரி இலவசம் இல்லை, என்று வாடிக்கையாளரிடம் சொல்வது?", "input_tokens": 128, "output_tokens": 73, "hit_limit": false}
+{"language": "ta", "case": "fee", "arm": "prompt", "text": "டெலிவரி கட்டணம் 40 ₹. டெலிவரி இலவசம் இல்லை, என்று வாடிக்கையாளரிடம் எப்படி சொல்வது?", "input_tokens": 143, "output_tokens": 88, "hit_limit": false}
+{"language": "ta", "case": "fee", "arm": "rewrite", "text": "40 ₹. டெலிவரி இலவசம் இல்லை, என்று வாடிக்கையாளரிடம் சொல்வது?", "input_tokens": 124, "output_tokens": 64, "hit_limit": false}
+{"language": "ta", "case": "hours", "arm": "neutral", "text": "மன்பை 9:30 மணிக்கு மாலை 6:00 மூடுகிறது. ித்திறந்துசெயிக்கிறது.", "input_tokens": 130, "output_tokens": 68, "hit_limit": false}
+{"language": "ta", "case": "hours", "arm": "prompt", "text": "மன்பையே 9:00 மணிக்குத் திறந்து, 6:00 மணிக்குத் மூடு. இதைச் சுருக்கமாக எழுதுங்கள்.", "input_tokens": 145, "output_tokens": 88, "hit_limit": false}
+{"language": "ta", "case": "hours", "arm": "rewrite", "text": "மன்பை 9:30 மணிக்கு 6:00 மூடுகிறது. ித்திறந்துசெயிக்கிறது.", "input_tokens": 119, "output_tokens": 61, "hit_limit": false}
+{"language": "ta", "case": "pending", "arm": "neutral", "text": "மீதிப்பு உறுதி எழுதலாம்.", "input_tokens": 106, "output_tokens": 26, "hit_limit": false}
+{"language": "ta", "case": "pending", "arm": "prompt", "text": "மீண்டுடையில் உறுதி செய்யும். 😊", "input_tokens": 121, "output_tokens": 33, "hit_limit": false}
+{"language": "ta", "case": "pending", "arm": "rewrite", "text": "மீதிப்பு உறுதி எழுதலாம்.", "input_tokens": 77, "output_tokens": 26, "hit_limit": false}
+{"language": "te", "case": "delay", "arm": "neutral", "text": "అస్తు రైలు 20 నిమిషాలు ఆలస్యంగా వస్తు. నా స్నేహితుడికి ఏం మెసేజ�", "input_tokens": 138, "output_tokens": 96, "hit_limit": true}
+{"language": "te", "case": "delay", "arm": "prompt", "text": "అంత్రములు ఆలస్యంగా వస్తు. నా స్నేహితుడికి ఏం మెసేజ్ పంపాలి?", "input_tokens": 153, "output_tokens": 90, "hit_limit": false}
+{"language": "te", "case": "delay", "arm": "rewrite", "text": "అస్తు రైలు 20 నిమిషాలు ఆలస్యంగా వస్తు. నా స్నేహితుడికి ఏం మెసేజ�", "input_tokens": 148, "output_tokens": 96, "hit_limit": true}
+{"language": "te", "case": "fee", "arm": "neutral", "text": "అధికారం డెలివరీ ఉచితం కాదని కస్టమర్ కి ఎలా చెప్పాలి?", "input_tokens": 137, "output_tokens": 78, "hit_limit": false}
+{"language": "te", "case": "fee", "arm": "prompt", "text": "అప్పు డెలివరీ ఛార్జీ 40 రూపాయలు. డెలివరీ ఉచితం కాదని కస్టమర్ కి ఎల", "input_tokens": 152, "output_tokens": 96, "hit_limit": true}
+{"language": "te", "case": "fee", "arm": "rewrite", "text": "అధికారం డెలివరీ ఉచితం కాదని కస్టమర్ కి ఎలా చెప్పాలి?", "input_tokens": 130, "output_tokens": 78, "hit_limit": false}
+{"language": "te", "case": "hours", "arm": "neutral", "text": "లైబ్రరీ ఉదయం 9 గంటలకు తెరుస్తారు, సాయంత్రం 6 గంటలకు మూసేస్తారు. దీ", "input_tokens": 170, "output_tokens": 96, "hit_limit": true}
+{"language": "te", "case": "hours", "arm": "prompt", "text": "లైబ్రరీ ఉదయం 9 గంటలకు తెరుస్తారు, సాయంత్రం 6 గంటలకు మూసేస్తారు. దీ", "input_tokens": 185, "output_tokens": 96, "hit_limit": true}
+{"language": "te", "case": "hours", "arm": "rewrite", "text": "లైబ్రరీ ఉదయం 9 గంటలకు తెరుస్తారు, సాయంత్రం 6 గంటలకు మూసేస్తారు.", "input_tokens": 148, "output_tokens": 92, "hit_limit": false}
+{"language": "te", "case": "pending", "arm": "neutral", "text": "అతిథికి ఏం రాయాలి?", "input_tokens": 104, "output_tokens": 28, "hit_limit": false}
+{"language": "te", "case": "pending", "arm": "prompt", "text": "అతిథికి ఏం రాయాలి?", "input_tokens": 119, "output_tokens": 28, "hit_limit": false}
+{"language": "te", "case": "pending", "arm": "rewrite", "text": "అతిథికి ఏం రాయాలి?", "input_tokens": 80, "output_tokens": 28, "hit_limit": false}
+{"language": "bn", "case": "delay", "arm": "neutral", "text": "ট্রেন 20 মিনিট দেরি করছে। বন্ধুকে কী মেসেজ পাঠাব?", "input_tokens": 85, "output_tokens": 51, "hit_limit": false}
+{"language": "bn", "case": "delay", "arm": "prompt", "text": "ট্রেন দীরি করছে। বন্ধুকে কী মেসেজ পাঠাব?", "input_tokens": 100, "output_tokens": 43, "hit_limit": false}
+{"language": "bn", "case": "delay", "arm": "rewrite", "text": "টেন ২০ মিনিট দেরি করছে। বন্ধুকে কী মেসেজ পাঠাব?", "input_tokens": 103, "output_tokens": 51, "hit_limit": false}
+{"language": "bn", "case": "fee", "arm": "neutral", "text": "ডেলিভারি চারজি 40 টাকা। গ্রাহকে বলবে যে ডেলিভারি বিনামূল্যে নয়।", "input_tokens": 108, "output_tokens": 66, "hit_limit": false}
+{"language": "bn", "case": "fee", "arm": "prompt", "text": "ডেলিভারি চারজে 40 টাকা। গ্রাহকে বলব যে ডেলিভারি বিনামূল্যে নয়।", "input_tokens": 123, "output_tokens": 65, "hit_limit": false}
+{"language": "bn", "case": "fee", "arm": "rewrite", "text": "ডেলিভারি চারজি 40 টাকা। গ্রাহকে বলবে যে ডেলিভারি বিনামূল্যে নয়।", "input_tokens": 118, "output_tokens": 66, "hit_limit": false}
+{"language": "bn", "case": "hours", "arm": "neutral", "text": "লিব্রেরি সকাল 9টায় খোলে আর সন্ধ্যা 6টায় বন্ধ হয়। এটা নিয়ে ছোট একটা নোট লিখে দাও।", "input_tokens": 126, "output_tokens": 91, "hit_limit": false}
+{"language": "bn", "case": "hours", "arm": "prompt", "text": "লিব্রেরি সকাল দুই নোট করে আর সন্ধ্যা বন্ধ করে। এটা নিয়ে ছোট একটা নোট লিখে দাও।", "input_tokens": 141, "output_tokens": 84, "hit_limit": false}
+{"language": "bn", "case": "hours", "arm": "rewrite", "text": "লিব্রেরি সকাল 9টায় খোলে আর সন্ধ্যা 6টায় বন্ধ হয়। এটা নিয়ে ছোট একটা নোট লিখে দাও।", "input_tokens": 143, "output_tokens": 91, "hit_limit": false}
+{"language": "bn", "case": "pending", "arm": "neutral", "text": "বুকিং নিশ্চিত হয়নি। অতিথিকে কী লিখব?", "input_tokens": 85, "output_tokens": 40, "hit_limit": false}
+{"language": "bn", "case": "pending", "arm": "prompt", "text": "বুকিং নিশ্চিত হয়ে থাকে। অতিথিকে কী লিখব?", "input_tokens": 100, "output_tokens": 44, "hit_limit": false}
+{"language": "bn", "case": "pending", "arm": "rewrite", "text": "বুকিং নিশ্চিত হয়নি। অতিথিকে কী লিখব?", "input_tokens": 92, "output_tokens": 40, "hit_limit": false}
+{"language": "mr", "case": "delay", "arm": "neutral", "text": "ट्रेन 20 मिनिटं उशिरा येतेय. मित्राला काय मेसेज पाठवू?", "input_tokens": 82, "output_tokens": 48, "hit_limit": false}
+{"language": "mr", "case": "delay", "arm": "prompt", "text": "ट्रेन 20 मिनिटं उशिरा येतेय. मित्राला काय मेसेज पाठवू?", "input_tokens": 97, "output_tokens": 48, "hit_limit": false}
+{"language": "mr", "case": "delay", "arm": "rewrite", "text": "ट्रेन 20 मिनिटं उशिरा येतेय. मित्राला काय मेसेज पाठवू?", "input_tokens": 100, "output_tokens": 48, "hit_limit": false}
+{"language": "mr", "case": "fee", "arm": "neutral", "text": "डिलिव्हरी मोफत नाही हे ग्राहकाला अंतरात नाही असता असता असता असता असता असता असता असता असता असता असता", "input_tokens": 104, "output_tokens": 96, "hit_limit": true}
+{"language": "mr", "case": "fee", "arm": "prompt", "text": "डिलिव्हरी नाही हे ग्राहकाला अपलेखाने बरावा लागतात असताना डिलिव्हरी बरावा लागतात असताना अपलेखाने बर", "input_tokens": 119, "output_tokens": 96, "hit_limit": true}
+{"language": "mr", "case": "fee", "arm": "rewrite", "text": "दिलिव्हरी मोफत नाही हे अंतरात नाही असता असता असता असता असता असता असता असता असता असता असता असता असत", "input_tokens": 148, "output_tokens": 96, "hit_limit": true}
+{"language": "mr", "case": "hours", "arm": "neutral", "text": "वाचनालय सकाळी 9 वाजता उघडतं आणि संध्याकाळी 6 वाजता बंद होतं. याची छोटी सूचना लिही.", "input_tokens": 113, "output_tokens": 79, "hit_limit": false}
+{"language": "mr", "case": "hours", "arm": "prompt", "text": "वाचनालय सकाळी 9 वाजता उघडतं आणि संध्याकाळी 6 वाजता बंद होतं. याची छोटी सूचना लिही.", "input_tokens": 128, "output_tokens": 79, "hit_limit": false}
+{"language": "mr", "case": "hours", "arm": "rewrite", "text": "वाचनालय सकाळी 9 वाजता उघडतं आणि संध्याकाळी 6 वाजता बंद होतं. याची छोटी सूचना लिही.", "input_tokens": 131, "output_tokens": 79, "hit_limit": false}
+{"language": "mr", "case": "pending", "arm": "neutral", "text": "खोलीचं बुकिंग अजून पक्कं झालेलं नाही. पाहुण्याला काय लिहू नाही.", "input_tokens": 91, "output_tokens": 62, "hit_limit": false}
+{"language": "mr", "case": "pending", "arm": "prompt", "text": "खोलीचं बुकिंग अजून पक्कं झालेलं नाही. पाहुण्याला काय लिहू नाही?", "input_tokens": 106, "output_tokens": 62, "hit_limit": false}
+{"language": "mr", "case": "pending", "arm": "rewrite", "text": "खोलीचं बुकिंग अजून पक्कं झालेलं नाही. पाहुण्याला काय लिहू नाही.", "input_tokens": 114, "output_tokens": 62, "hit_limit": false}

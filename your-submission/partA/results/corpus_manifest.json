@@ -1,0 +1,125 @@
+{
+  "flores_dev": {
+    "sha256": "a15b89ca62869106112b4b832acc48890d5f3c1b7155e149b3113345a469bf11",
+    "rows": 997,
+    "groups": 281,
+    "domains": {
+      "wikibooks": 301,
+      "wikinews": 348,
+      "wikivoyage": 348
+    },
+    "languages": {
+      "eng_Latn": {
+        "distinct_raw_texts": 997,
+        "trim_changed": 0,
+        "nfc_changed": 0,
+        "spacing_changed": 1
+      },
+      "hin_Deva": {
+        "distinct_raw_texts": 997,
+        "trim_changed": 16,
+        "nfc_changed": 90,
+        "spacing_changed": 7
+      },
+      "kan_Knda": {
+        "distinct_raw_texts": 997,
+        "trim_changed": 143,
+        "nfc_changed": 10,
+        "spacing_changed": 299
+      },
+      "tam_Taml": {
+        "distinct_raw_texts": 997,
+        "trim_changed": 0,
+        "nfc_changed": 2,
+        "spacing_changed": 83
+      }
+    }
+  },
+  "flores_devtest": {
+    "sha256": "3b4037cb1e97d6751ca07b93359c1dddc09f5704554c45332b323ab9a46258cd",
+    "rows": 1012,
+    "groups": 281,
+    "domains": {
+      "wikibooks": 351,
+      "wikinews": 341,
+      "wikivoyage": 320
+    },
+    "languages": {
+      "eng_Latn": {
+        "distinct_raw_texts": 1012,
+        "trim_changed": 0,
+        "nfc_changed": 0,
+        "spacing_changed": 0
+      },
+      "hin_Deva": {
+        "distinct_raw_texts": 1012,
+        "trim_changed": 18,
+        "nfc_changed": 93,
+        "spacing_changed": 6
+      },
+      "kan_Knda": {
+        "distinct_raw_texts": 1012,
+        "trim_changed": 83,
+        "nfc_changed": 7,
+        "spacing_changed": 208
+      },
+      "tam_Taml": {
+        "distinct_raw_texts": 1012,
+        "trim_changed": 0,
+        "nfc_changed": 2,
+        "spacing_changed": 75
+      }
+    }
+  },
+  "massive_test": {
+    "sha256": "65aed592ae56678d2068be110528b05445b3fe7f272bb4d0c908c5989ae06550",
+    "rows": 2974,
+    "groups": 2974,
+    "domains": {
+      "alarm": 96,
+      "audio": 62,
+      "calendar": 402,
+      "cooking": 72,
+      "datetime": 103,
+      "email": 271,
+      "general": 189,
+      "iot": 220,
+      "lists": 142,
+      "music": 81,
+      "news": 124,
+      "play": 387,
+      "qa": 288,
+      "recommendation": 94,
+      "social": 106,
+      "takeaway": 57,
+      "transport": 124,
+      "weather": 156
+    },
+    "languages": {
+      "eng_Latn": {
+        "distinct_raw_texts": 2970,
+        "trim_changed": 0,
+        "nfc_changed": 0,
+        "spacing_changed": 0
+      },
+      "hin_Deva": {
+        "distinct_raw_texts": 2945,
+        "trim_changed": 0,
+        "nfc_changed": 114,
+        "spacing_changed": 0
+      },
+      "kan_Knda": {
+        "distinct_raw_texts": 2950,
+        "trim_changed": 0,
+        "nfc_changed": 28,
+        "spacing_changed": 0
+      },
+      "tam_Taml": {
+        "distinct_raw_texts": 2946,
+        "trim_changed": 0,
+        "nfc_changed": 19,
+        "spacing_changed": 0
+      }
+    }
+  }
+}

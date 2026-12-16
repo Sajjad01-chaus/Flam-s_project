@@ -1,0 +1,5 @@
+starter_kit/** -text
+your-submission/partA/results/v0_stdout.txt -text
+*.pdf binary
+*.csv text eol=lf
+*.jsonl text eol=lf

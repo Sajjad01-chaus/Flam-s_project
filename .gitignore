@@ -1,0 +1,12 @@
+.venv/
+.cache/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+your-submission/partA/data/
+starter_kit/
+starter_kit.zip
+__MACOSX/
+.DS_Store
+.env
+*.zip

@@ -1,0 +1,128 @@
+{
+  "FLORES-200": {
+    "sha256": "b8b0b76783024b85797e5cc75064eb83fc5288b41e9654dabc7be6ae944011f6",
+    "dev": {
+      "domains": {
+        "wikinews": 348,
+        "wikibooks": 301,
+        "wikivoyage": 348
+      },
+      "languages": {
+        "eng_Latn": {
+          "rows": 997,
+          "blank": 0,
+          "distinct_texts": 997,
+          "median_whitespace_words": 20,
+          "double_space_rows": 1,
+          "outer_whitespace_rows": 0
+        },
+        "hin_Deva": {
+          "rows": 997,
+          "blank": 0,
+          "distinct_texts": 997,
+          "median_whitespace_words": 24,
+          "double_space_rows": 7,
+          "outer_whitespace_rows": 16
+        },
+        "kan_Knda": {
+          "rows": 997,
+          "blank": 0,
+          "distinct_texts": 997,
+          "median_whitespace_words": 15,
+          "double_space_rows": 306,
+          "outer_whitespace_rows": 143
+        },
+        "tam_Taml": {
+          "rows": 997,
+          "blank": 0,
+          "distinct_texts": 997,
+          "median_whitespace_words": 16,
+          "double_space_rows": 83,
+          "outer_whitespace_rows": 0
+        }
+      }
+    },
+    "devtest": {
+      "domains": {
+        "wikinews": 341,
+        "wikibooks": 351,
+        "wikivoyage": 320
+      },
+      "languages": {
+        "eng_Latn": {
+          "rows": 1012,
+          "blank": 0,
+          "distinct_texts": 1012,
+          "median_whitespace_words": 21.0,
+          "double_space_rows": 0,
+          "outer_whitespace_rows": 0
+        },
+        "hin_Deva": {
+          "rows": 1012,
+          "blank": 0,
+          "distinct_texts": 1012,
+          "median_whitespace_words": 25.0,
+          "double_space_rows": 6,
+          "outer_whitespace_rows": 18
+        },
+        "kan_Knda": {
+          "rows": 1012,
+          "blank": 0,
+          "distinct_texts": 1012,
+          "median_whitespace_words": 15.0,
+          "double_space_rows": 213,
+          "outer_whitespace_rows": 83
+        },
+        "tam_Taml": {
+          "rows": 1012,
+          "blank": 0,
+          "distinct_texts": 1012,
+          "median_whitespace_words": 16.0,
+          "double_space_rows": 75,
+          "outer_whitespace_rows": 0
+        }
+      }
+    }
+  },
+  "MASSIVE-1.1": {
+    "sha256": "4cba5faa11c71437928e17cb1b9b3d8b8e727e7ea363a3a9a8045e19c0491577",
+    "test": {
+      "shared_ids": 2974,
+      "intent_mismatches": 0,
+      "languages": {
+        "en-US": {
+          "rows": 2974,
+          "blank": 0,
+          "distinct_texts": 2970,
+          "median_whitespace_words": 6.0,
+          "double_space_rows": 0,
+          "outer_whitespace_rows": 0
+        },
+        "hi-IN": {
+          "rows": 2974,
+          "blank": 0,
+          "distinct_texts": 2945,
+          "median_whitespace_words": 7.0,
+          "double_space_rows": 0,
+          "outer_whitespace_rows": 0
+        },
+        "kn-IN": {
+          "rows": 2974,
+          "blank": 0,
+          "distinct_texts": 2950,
+          "median_whitespace_words": 5.0,
+          "double_space_rows": 0,
+          "outer_whitespace_rows": 0
+        },
+        "ta-IN": {
+          "rows": 2974,
+          "blank": 0,
+          "distinct_texts": 2946,
+          "median_whitespace_words": 5.0,
+          "double_space_rows": 0,
+          "outer_whitespace_rows": 0
+        }
+      }
+    }
+  }
+}

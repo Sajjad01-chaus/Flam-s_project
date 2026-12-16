@@ -1,0 +1,21 @@
+{
+  "source": "e3f21f38ca72a91a72e2aa192dcc6876b144d08602dd2a55dc4ef759e0e0d3c4",
+  "ratings": {
+    "delay-A": "major",
+    "delay-B": "major",
+    "delay-C": "major",
+    "delay-win": "None usable",
+    "fee-A": "ok",
+    "fee-B": "ok",
+    "fee-C": "minor",
+    "fee-win": "A",
+    "hours-A": "ok",
+    "hours-B": "ok",
+    "hours-C": "major",
+    "hours-win": "A",
+    "pending-A": "major",
+    "pending-B": "major",
+    "pending-C": "ok",
+    "pending-win": "C"
+  }
+}

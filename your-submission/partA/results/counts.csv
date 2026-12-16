@@ -1,0 +1,15 @@
+variant,lang,lines,tokens,words,codepoints,utf8_bytes,non_space_codepoints,whitespace_words,changed_texts,changed_token_counts,changed_word_counts
+v0,eng,10,99,79,448,448,379,78,0,0,0
+v0,hin,10,459,62,290,764,238,61,0,0,0
+whitespace,eng,10,99,78,448,448,379,78,0,0,1
+whitespace,hin,10,459,61,290,764,238,61,0,0,1
+case,eng,10,96,79,448,448,379,78,10,3,0
+case,hin,10,459,62,290,764,238,61,0,0,0
+pooled,eng,10,99,79,448,448,379,78,0,0,0
+pooled,hin,10,459,62,290,764,238,61,0,0,0
+no_nfc,eng,10,99,79,448,448,379,78,0,0,0
+no_nfc,hin,10,459,62,290,764,238,61,0,0,0
+seed,eng,10,99,79,448,448,379,78,0,0,0
+seed,hin,10,459,62,290,764,238,61,0,0,0
+combined,eng,10,96,78,448,448,379,78,10,3,1
+combined,hin,10,459,61,290,764,238,61,0,0,1
